@@ -1,0 +1,79 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f2f2f7;
+  color: #1c1c1e;
+  /* Android 제스처 내비게이션 safe area 대응 */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.view { min-height: 100vh; }
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+.nav-title { font-size: 18px; font-weight: 600; }
+
+.splash {
+  position: fixed; inset: 0;
+  background: #007aff;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  z-index: 9999;
+  transition: opacity 0.3s;
+}
+.splash.hidden { opacity: 0; pointer-events: none; }
+
+/* Phase 1 PoC 전용 영역 */
+.poc-area {
+  margin: 24px 16px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.poc-area h3 { margin-bottom: 16px; color: #007aff; }
+
+.btn-primary {
+  display: block; width: 100%;
+  padding: 14px;
+  background: #007aff; color: #fff;
+  border: none; border-radius: 10px;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer;
+}
+
+.poc-log {
+  margin-top: 16px;
+  padding: 12px;
+  background: #1c1c1e;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #34c759;
+  min-height: 80px;
+  white-space: pre-wrap;
+}
+
+.empty-msg { padding: 24px; color: #8e8e93; text-align: center; }
+
+#toast-container {
+  position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
+  z-index: 10000;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  padding: 12px 20px;
+  background: #1c1c1e; color: #fff;
+  border-radius: 20px; font-size: 14px;
+  animation: slideIn 0.2s ease;
+}
+@keyframes slideIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }

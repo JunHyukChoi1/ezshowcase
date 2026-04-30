@@ -1,0 +1,38 @@
+/* CSS 상대경로 로드 검증: 이 스타일이 적용되면 CSS 로드 성공 */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+h1 { color: #007aff; font-size: 28px; margin-bottom: 8px; }
+.subtitle { color: #8e8e93; margin-bottom: 32px; }
+.section { margin-bottom: 32px; }
+h2 { font-size: 18px; color: #34c759; margin-bottom: 12px; }
+
+img { max-width: 200px; border: 2px solid #34c759; border-radius: 8px; display: block; }
+
+.btn {
+  padding: 12px 24px;
+  background: #007aff; color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 16px; cursor: pointer;
+  margin-bottom: 8px;
+}
+#click-result, #top-result { color: #ff9500; }
+
+.log {
+  background: #1c1c1e;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 13px;
+  color: #34c759;
+  min-height: 120px;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover: Android 제스처 내비게이션 영역까지 앱이 확장됨 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ezShowcase</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 스플래시 오버레이: 앱 초기화 중 표시 -->
+  <div id="splash" class="splash">
+    <p>로딩 중...</p>
+  </div>
+
+  <!-- 뷰 컨테이너 3개 (SPA) -->
+  <div id="view-list" class="view" style="display:block;">
+    <div class="nav-bar">
+      <span class="nav-title">ezShowcase</span>
+      <button onclick="showView('settings')">⚙</button>
+    </div>
+    <div id="content-list">
+      <p class="empty-msg">콘텐츠 없음 (Phase 2에서 구현)</p>
+    </div>
+
+    <!-- PoC 테스트 버튼: Phase 1 전용, 이후 제거 -->
+    <div class="poc-area">
+      <h3>Phase 1 PoC</h3>
+      <button class="btn-primary" onclick="openSampleViewer()">
+        샘플 HTML 열기 (InAppBrowser)
+      </button>
+      <div id="poc-log" class="poc-log"></div>
+    </div>
+  </div>
+
+  <div id="view-viewer" class="view" style="display:none;">
+    <!-- Phase 1에서는 InAppBrowser가 별도 창으로 열리므로 이 뷰는 사용 안 함 -->
+    <p>뷰어 (Phase 3에서 구현)</p>
+    <button onclick="showView('list')">← 목록으로</button>
+  </div>
+
+  <div id="view-settings" class="view" style="display:none;">
+    <div class="nav-bar">
+      <button onclick="showView('list')">← 뒤로</button>
+      <span class="nav-title">설정</span>
+    </div>
+    <p>설정 화면 (Phase 3에서 구현)</p>
+  </div>
+
+  <!-- 토스트 컨테이너 -->
+  <div id="toast-container"></div>
+
+  <!-- JS 로드 순서: 의존성 순서 준수 -->
+  <script src="js/lib/jszip.min.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

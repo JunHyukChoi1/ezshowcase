@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+  <!--
+    Android 9(API 28)부터 기본적으로 HTTP(암호화되지 않은) 통신이 차단된다.
+    로컬 테스트 서버는 http://로 동작하므로 개발 중에는 아래처럼 명시적으로 허용해야 한다.
+    프로덕션 배포 전에는 이 설정을 제거하고 실제 서버는 https://를 사용할 것.
+  -->
+  <domain-config cleartextTrafficPermitted="true">
+    <domain includeSubdomains="true">localhost</domain>
+    <!-- 실기기에서 PC의 테스트 서버에 접근할 때 사용하는 로컬 IP -->
+    <!-- 본인 환경에 맞게 수정 (ipconfig로 확인) -->
+    <domain includeSubdomains="true">192.168.0.0</domain>
+  </domain-config>
+</network-security-config>

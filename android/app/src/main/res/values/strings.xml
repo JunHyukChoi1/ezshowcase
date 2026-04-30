@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ezshowcase</string>
+    <string name="title_activity_main">ezshowcase</string>
+    <string name="package_name">com.yourcompany.ezshowcase</string>
+    <string name="custom_url_scheme">com.yourcompany.ezshowcase</string>
+</resources>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>샘플 시안 v1</title>
+  <!-- 상대경로로 CSS 로드 검증 -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>샘플 시안 v1</h1>
+    <p class="subtitle">InAppBrowser 상대경로 검증용</p>
+
+    <!-- 상대경로 이미지 로드 검증 -->
+    <div class="section">
+      <h2>이미지 로드</h2>
+      <img id="test-img" src="./images/logo.png" alt="로고"
+           onload="logResult('이미지', true)"
+           onerror="logResult('이미지', false)">
+    </div>
+
+    <!-- 상대경로 비디오 로드 검증 (H.264 mp4) -->
+    <div class="section">
+      <h2>비디오 재생</h2>
+      <video id="test-video" controls playsinline width="100%"
+             oncanplay="logResult('비디오', true)"
+             onerror="logResult('비디오', false)">
+        <source src="./video/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- JS 인터랙션 검증 -->
+    <div class="section">
+      <h2>JS 인터랙션</h2>
+      <button class="btn" onclick="handleClick()">탭 테스트</button>
+      <p id="click-result">버튼을 탭해주세요</p>
+    </div>
+
+    <!-- window.top 접근 검증 (cross-origin 에러 여부) -->
+    <div class="section">
+      <h2>window.top 접근</h2>
+      <p id="top-result">확인 중...</p>
+    </div>
+
+    <!-- 검증 결과 로그 -->
+    <div class="section">
+      <h2>검증 결과</h2>
+      <div id="log" class="log"></div>
+    </div>
+  </div>
+
+  <!-- 상대경로로 JS 로드 검증 -->
+  <script src="./js/main.js"></script>
+</body>
+</html>

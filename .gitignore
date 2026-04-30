@@ -1,0 +1,18 @@
+# 의존성
+node_modules/
+
+# Android 빌드 파일
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+
+# iOS 빌드 파일
+ios/App/Pods/
+ios/App/build/
+ios/.xcode.env.local
+
+# 기타
+.DS_Store
+*.log
+dist/
